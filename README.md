@@ -88,7 +88,7 @@ Positional invocation: `ocr.sh <file> [lang] [model] [options]`.
 {skill_dir}/scripts/ocr.sh {file} {lang} {model} {--meta} {--format}
 ```
 
-Defaults: `lang=ru`, `model=pixtral-12b-latest`, `format=txt`, `meta` off.
+Defaults: empty language (auto-detect), `model=pixtral-12b-latest`, `format=txt`, `meta` off.
 
 ## Notes
 

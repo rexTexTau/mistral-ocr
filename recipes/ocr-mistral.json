@@ -3,7 +3,7 @@
   "description": "Recognize text in an image using Pixtral on Mistral AI.",
   "args": [
     "file:path",
-    "lang:string=ru",
+    "lang:string=",
     "model:string=pixtral-12b-latest"
   ],
   "flags": [
