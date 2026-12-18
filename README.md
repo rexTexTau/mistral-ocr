@@ -1,39 +1,117 @@
 # Mistral OCR Skill
 
-> A universal AI agent skill for extracting structured text, tables, and document layouts using Mistral OCR capabilities.
+> An independent AI agent skill for extracting text and document structure from images using Mistral's Pixtral vision API.
 
-## 📦 Installation
+## Requirements
+
+- Node.js 18+ (built-in `fetch`)
+- `MISTRAL_API_KEY` environment variable
+- Internet access
+
+## Installation
 
 This skill is designed to be agent-agnostic. It works with any AI coding assistant that supports local skill directories (OpenCode, Cursor, Claude Code, Cline, GitHub Copilot, etc.).
 
 ### Option 1: Universal Local Install (Recommended)
-Clone this repository directly into your agent's local skills directory. This method works everywhere and requires no marketplace registration.
 
 ```bash
 git clone https://github.com/rexTexTau/mistral-ocr.git ~/.agents/skills/mistral-ocr
 ```
 
-*(Note: Adjust `~/.agents/skills/` to match your specific agent's expected directory if different, e.g., `~/.cursor/skills/` or `~/.config/opencode/skills/`)*
+Adjust `~/.agents/skills/` to match your agent's expected directory if different (for example `~/.cursor/skills/` or `~/.config/opencode/skills/`).
 
-### Option 2: Agent-Native Commands
-If your agent supports direct GitHub repository installation, you can use its native command:
+### Option 2: Agent-Native Commands (examples)
+
+If your agent supports direct GitHub repository installation, use its native command (verify for your agent/version):
+
 - **OpenCode**: `opencode skill add rexTexTau/mistral-ocr`
 - **Claude Code**: `/plugin add rexTexTau/mistral-ocr`
-- **Cursor / Cline**: Manually copy or symlink this repo into `.cursor/skills/mistral-ocr` or `.cline/skills/mistral-ocr`
+- **Cursor / Cline**: copy or symlink this repo into `.cursor/skills/mistral-ocr` or `.cline/skills/mistral-ocr`
 
-## 🚀 Usage
-Once installed, your AI agent will automatically load this skill's context. You can invoke it naturally:
-- "Use the mistral-ocr skill to extract all tables from this book page photo."
-- "Run the mistral-ocr recipe to analyze the layout of this scanned document."
+## Usage
 
-## 📂 Repository Structure
-- `SKILL.md` / `AGENTS.md`: Core instructions, rules, and context for the AI agent.
-- `recipes/`: Pre-defined workflows and prompt templates for common OCR tasks.
-- `scripts/`: Helper scripts to automate OCR processing pipelines.
+The script outputs recognized text to stdout. Diagnostics/errors go to stderr.
 
-## 🔄 Updating
-To update the skill to the latest version, simply pull the latest changes:
+### POSIX (bash)
+
+```bash
+# Basic OCR
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh photo.jpg
+
+# With language hint and markdown formatting
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file photo.jpg --lang ru --format md
+
+# Extract page metadata (page number/stamps/notes) above the text
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file photo.jpg --meta --format md
+```
+
+### Windows (cmd / PowerShell)
+
+```bat
+set MISTRAL_API_KEY=xxx && scripts\ocr.bat --file photo.jpg --format md
+```
+
+```powershell
+$env:MISTRAL_API_KEY="xxx"; node .\scripts\ocr.mjs --file photo.jpg --meta --format txt
+```
+
+## CLI Options
+
+- `--file`, `-f` — image file path
+- `--lang`, `--language`, `-l` — optional language hint; omit for auto-detection
+- `--model`, `-m` — Mistral vision model (default: `pixtral-12b-latest`)
+- `--meta`, `-M` — extract page metadata (page numbers, running titles, library stamps, handwritten notes) as `key: value` lines inside `---` separators before the main text
+- `--format`, `-F` — output format: `txt` (default) or `md`
+- `--help`, `-h` — show usage
+
+Positional invocation: `ocr.sh <file> [lang] [model] [options]`.
+
+## Output Modes
+
+- `txt` (default): plain extracted text, preserving paragraph structure and line breaks.
+- `md`: markdown structure (headings, lists, tables, blockquotes, emphasis) while preserving reading order.
+- `--meta`: prepends extracted page metadata as a plain `key: value` block surrounded by `---`.
+
+## Repository Structure
+
+- `SKILL.md` / `AGENTS.md` — agent-facing skill contract and operating rules.
+- `recipes/` — recipe template for agent runtimes that support skill recipes.
+- `scripts/ocr.mjs` — canonical Node.js client.
+- `scripts/ocr.sh` — POSIX wrapper.
+- `scripts/ocr.bat` / `scripts/ocr.cmd` — Windows wrappers.
+
+## Recipe
+
+`recipes/ocr-mistral.json` is a template for runtimes that support skill recipes. It passes positional args/flags as:
+
+```text
+{skill_dir}/scripts/ocr.sh {file} {lang} {model} {--meta} {--format}
+```
+
+Defaults: `lang=ru`, `model=pixtral-12b-latest`, `format=txt`, `meta` off.
+
+## Notes
+
+- Pixtral accepts `image_url` as a plain `data:<mime>;base64,...` string.
+- API endpoint: `https://api.mistral.ai/v1/chat/completions`.
+- The script reads the response from `choices[0].message.content`.
+
+## Updating
+
+To update the skill to the latest version, pull the latest changes:
+
 ```bash
 git -C ~/.agents/skills/mistral-ocr pull
-# Or for project-local: git -C .agents/skills/mistral-ocr pull
+# Or for project-local:
+git -C .agents/skills/mistral-ocr pull
 ```
+
+## License
+
+Copyright 2026 George Volsky.
+
+Licensed under the Apache License, Version 2.0. See [`LICENSE`](./LICENSE) for the full text and [`NOTICE`](./NOTICE) for attribution information.
+
+## Disclaimer
+
+Mistral, Mistral AI, Pixtral, and any related names or marks are trademarks of their respective owners. This project is an independent, unofficial community skill and is not affiliated with, endorsed by, or sponsored by Mistral AI.
