@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6.5 -3.5 66 66" version="1.0">
+  <path id="doc-page"
+      style="stroke-linejoin:round;fill-rule:evenodd;stroke:#000000;stroke-width:3.89;fill:#ffffff"
+      d="m40.868 1.1577c-1.108 0-2 0.892-2 2v46.385c0 1.108 0.892 2 2 2h46.745c1.108 0 2-0.892 2-2v-46.385c0-1.1083-0.892-2.0003-2-2.0003h-46.745z"
+      transform="matrix(.64043 0 0 .64493 -28.518 0.690)"/>
+  <g id="photo" transform="translate(-6.95448 -1.94481)">
+    <path id="photo-chain-right"
+        style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-dasharray:1.1 1.5;stroke-width:1.2;fill:none"
+        d="m22.707 4.457c2.315 0.6808 4.582 6.817 4.447 7.634"/>
+    <path id="photo-chain-left"
+        style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-dasharray:1.1 1.5;stroke-width:1.2;fill:none"
+        d="m13.857 5.0057c-3.13 2.5187-4.6169 11.918-4.1437 12.463"/>
+    <path id="photo-card"
+        style="fill-rule:evenodd;stroke-width:2.5;fill:#ffffff"
+        d="m7.779 14.327l22.257-2.062c0.528-0.048 0.992 0.34 1.04 0.871l1.43 15.649c0.048 0.532-0.338 0.999-0.865 1.048l-22.258 2.061c-0.5271 0.049-0.9909-0.339-1.0395-0.871l-1.4292-15.649c-0.0486-0.531 0.3371-0.998 0.8647-1.047z"/>
+    <path id="photo-body"
+        style="stroke-linejoin:round;fill-rule:evenodd;stroke:#000000;stroke-linecap:round;stroke-width:1.875;fill:#ffffff"
+        d="m16.922 25.993c-1.836 1.231-2.708 3.402-3.275 5.616l13.801-1.368c-0.916-2.015-2.083-3.962-3.971-4.898-1.891 0.104-4.262 0.422-6.555 0.65z"/>
+    <path id="photo-face"
+        style="stroke-linejoin:round;fill-rule:evenodd;stroke:#000000;stroke-linecap:round;stroke-width:1.875;fill:#ffffff"
+        d="m25.241 20.847c0.316 3.231-2.032 6.113-5.242 6.431-3.209 0.318-6.07-2.047-6.386-5.279s2.032-6.113 5.242-6.431c3.209-0.318 6.07 2.047 6.386 5.279z"/>
+    <path id="photo-frame"
+        style="stroke-linejoin:round;stroke:#000000;stroke-width:1.875;fill:none"
+        d="m7.779 14.327c-0.5276 0.049-0.9133 0.516-0.8647 1.047l1.4292 15.649c0.0486 0.532 0.5123 0.92 1.0399 0.871l22.258-2.061c0.527-0.049 0.913-0.516 0.865-1.047l-1.43-15.65c-0.048-0.531-0.512-0.919-1.04-0.871l-22.257 2.062z"/>
+  </g>
+  <g id="text-page" transform="matrix(.88322 0 0 .88952 20.256 21.12)">
+    <path id="text-sheet"
+        style="stroke-linejoin:round;fill-rule:evenodd;stroke:#000000;stroke-width:2.8205;fill:#ffffff"
+        d="m5.8253 4.4973c-0.8036 0-1.4505 0.6469-1.4505 1.4505v33.64c0 0.804 0.6469 1.451 1.4505 1.451h33.902c0.803 0 1.45-0.647 1.45-1.451v-33.64c0-0.8038-0.647-1.4507-1.45-1.4507h-33.902z"/>
+    <g id="text-lines">
+      <path id="text-line-1"
+          style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-width:3.5256;fill:none"
+          d="m10.313 11.83h24.964"/>
+      <path id="text-line-2"
+          style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-width:3.9936;fill:none"
+          transform="matrix(.83466 0 0 .93376 4.0173 1.4398)"
+          d="m7.5425 18.936h29.91"/>
+      <path id="text-line-3"
+          style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-width:3.9936;fill:none"
+          transform="matrix(.83466 0 0 .93376 4.0173 1.4398)"
+          d="m7.5425 26.746h29.91"/>
+      <path id="text-line-4"
+          style="stroke-linejoin:round;stroke:#000000;stroke-linecap:round;stroke-width:3.9936;fill:none"
+          transform="matrix(.83466 0 0 .93376 4.0173 1.4398)"
+          d="m7.4975 34.556h16.582"/>
+    </g>
+  </g>
+  <g id="arrow" transform="matrix(.78038 0 0 -.78038 -22.776 60.171)">
+    <path id="arrow-body"
+        style="stroke-linejoin:round;fill-rule:evenodd;stroke:#000000;stroke-linecap:round;stroke-width:4.0044;fill:#000000"
+        d="m26.223 28.882c2.233-19.724 19.36-18.399 20.461-18.296v-5.8985l8.628 8.5405-8.628 8.523v-5.829c-1.295-0.152-13.394-1.366-20.461 12.96z"/>
+  </g>
+</svg>
