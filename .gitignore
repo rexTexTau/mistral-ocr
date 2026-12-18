@@ -1,0 +1,14 @@
+# Local sample images (download/copy locally; do not commit)
+/samples/*.png
+/samples/*.jpg
+/samples/*.jpeg
+/samples/*.webp
+/samples/*.gif
+/samples/*.bmp
+/samples/*.tif
+/samples/*.tiff
+/samples/*.pdf
+
+# OS junk
+.DS_Store
+Thumbs.db
