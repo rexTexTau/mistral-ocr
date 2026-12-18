@@ -5,67 +5,54 @@ description: Recognize text in images using Pixtral on Mistral AI.
 
 # Mistral OCR Skill
 
-Standalone Node.js client for Mistral AI Pixtral vision model.
-Canonical client: scripts/ocr.mjs. Shell wrapper: scripts/ocr.sh.
-No curl, no Python, no external dependencies beyond Node.js 18+.
+Standalone Node.js client for Mistral AI Pixtral vision model. The canonical client is `scripts/ocr.mjs`. `scripts/ocr.sh` (POSIX) and `scripts/ocr.bat` / `scripts/ocr.cmd` (Windows) are thin wrapper entrypoints. No curl, Python, or external dependencies beyond Node.js 18+.
 
 ## Usage
 
 ```bash
-MISTRAL_API_KEY=xxx ./scripts/ocr.sh photo.jpg [lang] [model] [options]
-MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file photo.jpg --lang ru --model pixtral-12b-latest --meta --format md
+# Basic OCR
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh photo.jpg
+
+# Markdown output with language hint
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file photo.jpg --lang ru --format md
+
+# Extract page metadata above the recognized text
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file photo.jpg --meta --format txt
 ```
 
-## Positional arguments
+```bat
+set MISTRAL_API_KEY=xxx && scripts\ocr.bat --file photo.jpg --format md
+```
 
-1. file — image path (required)
-2. lang — language hint, e.g. ru, en (optional, default: auto)
-3. model — Mistral vision model (optional, default: pixtral-12b-latest)
+- Outputs recognized text to stdout; diagnostics/errors go to stderr.
+- Fails fast when the image file or `MISTRAL_API_KEY` is missing.
 
-## Flags
+## CLI Options
 
---meta, -M       Metadata extraction. Page numbers, library stamps, 
-				handwritten notes and running titles gathered on top 
-				inside --- separators.
+- `--file`, `-f` — image file path.
+- `--lang`, `--language`, `-l` — optional language hint; omit for auto-detection.
+- `--model`, `-m` — Mistral vision model (default: `pixtral-12b-latest`).
+- `--meta`, `-M` — extract page metadata (page numbers, running titles, library stamps, handwritten notes) as `key: value` lines surrounded by `---` before the main text.
+- `--format`, `-F` — output format: `txt` (default) or `md`.
+- `--help`, `-h` — show usage.
 
---format, -F     Output format: txt (default) or md. In md mode headings
-                  become markdown headings (##, ###), tables become
-                  markdown tables.
+Positional invocation: `ocr.sh <file> [lang] [model] [options]`.
 
---file, -f       Image file path (alternative to positional arg).
+## Output Modes
 
---lang, -l       Language hint (ru, en, etc).
-
---model, -m      Mistral vision model. Options:
-                  pixtral-12b-latest (default, free tier)
-                  pixtral-12b-2409 (pinned version)
-                  pixtral-large-2411 (may require paid plan)
-
---help, -h       Show usage.
-
-## Output
-
-Only recognized text on stdout. Errors go to stderr.
-Exit code 0 on success, 2 on error.
-
-## Metadata extraction mode (--meta)
-
-Extracts page numbers, running titles, library stamps, handwritten notes etc. as a plain list of key:value pairs, surrounded by "---" separators and writes this block on top of resulting document.
-
-## Markdown mode (--format md)
-
-Headings rendered as ## or ###. Tables rendered as markdown
-pipe tables. Everything else is plain text. No quotes around
-paragraphs unless --cite is also set.
+- `txt` (default): plain extracted text, preserving paragraph structure and line breaks.
+- `md`: markdown structure (headings, lists, tables, blockquotes, emphasis) while preserving reading order.
+- `--meta`: prepends extracted page metadata as a plain `key: value` block surrounded by `---`.
 
 ## Dependencies
 
-- Node.js 18+ (uses global fetch)
+- Node.js 18+ (built-in `fetch`).
 - Internet access.
+- `MISTRAL_API_KEY` environment variable.
 
 ## Notes
 
-- Pixtral accepts image_url as a plain string with
-  data:mime;base64,... data URL format (not a nested object).
-- API endpoint: https://api.mistral.ai/v1/chat/completions
-- Parse choices[0].message.content from JSON response.
+- Pixtral accepts `image_url` as a plain `data:<mime>;base64,...` string (not a nested object).
+- API endpoint: `https://api.mistral.ai/v1/chat/completions`.
+- Parse `choices[0].message.content` from the JSON response.
+- Models: `pixtral-12b-latest` (default), `pixtral-12b-2409`, `pixtral-large-2411` (may require a paid plan).
