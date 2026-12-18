@@ -96,6 +96,35 @@ Defaults: empty language (auto-detect), `model=pixtral-12b-latest`, `format=txt`
 - API endpoint: `https://api.mistral.ai/v1/chat/completions`.
 - The script reads the response from `choices[0].message.content`.
 
+## Sample
+
+Real annotated printed book-page sample (not committed; download locally for testing):
+
+- File: `samples/midsummer-nights-dream-page-41.png`
+- Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rolfe_edition_of_%22A_Midsumer_Night%27s_Dream%22,_page_41.png)
+- Source work: *A Midsummer Night's Dream*, Rolfe edition (1903), page 41
+- Description: printed book page with running header, page number, and handwritten marginal notes/annotations.
+- License: Public domain (U.S., published before 1931)
+- License note: see the source page for details.
+
+Download:
+
+```powershell
+New-Item -ItemType Directory -Force samples | Out-Null
+curl.exe --ssl-no-revoke -L "https://upload.wikimedia.org/wikipedia/commons/4/4e/Rolfe_edition_of_%22A_Midsumer_Night%27s_Dream%22%2C_page_41.png" -o "samples/midsummer-nights-dream-page-41.png"
+```
+
+```bash
+mkdir -p samples
+curl -L "https://upload.wikimedia.org/wikipedia/commons/4/4e/Rolfe_edition_of_%22A_Midsumer_Night%27s_Dream%22%2C_page_41.png" -o "samples/midsummer-nights-dream-page-41.png"
+```
+
+Example run:
+
+```bash
+MISTRAL_API_KEY=xxx ./scripts/ocr.sh --file ./samples/midsummer-nights-dream-page-41.png --lang en --meta --format md
+```
+
 ## Updating
 
 To update the skill to the latest version, pull the latest changes:
