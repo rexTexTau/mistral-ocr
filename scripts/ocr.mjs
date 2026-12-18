@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 import { realpathSync } from "node:fs";
-import { readFileSync } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { extname } from "node:path";
 import { argv, env, exit, stderr, stdout } from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 // --- Constants ---
 
+const API_KEY = env.MISTRAL_API_KEY;
 const DEFAULTS = {
   model: "pixtral-12b-latest",
   endpoint: "https://api.mistral.ai/v1/chat/completions",
@@ -38,17 +38,18 @@ const CLI_VALUES = new Map([
 function usage() {
   return [
     "Usage:",
-    `  MISTRAL_API_KEY=xxx node ocr.mjs image.jpg [lang] [model] [options]`,
+    `  MISTRAL_API_KEY=xxx ${argv[1]} <image-file> [lang] [model] [options]`,
+    `  MISTRAL_API_KEY=xxx ${argv[1]} --file <image-file> [--lang ru] [--model ${DEFAULTS.model}] [--format txt] [--meta]`,
     "",
     "Options:",
-    "  --meta, -M       Metadata extraction",
-    "  --format, -F     Output format: txt (default) or md (markdown)",
     "  --file, -f       Image file path",
-    "  --lang, -l       Language hint (ru, en)",
+    "  --lang, -l       Language hint (optional; omit for auto-detection)",
     "  --model, -m      Mistral vision model (default: pixtral-12b-latest)",
-    "  --help, -h       This help",
+    "  --meta, -M       Extract page metadata (numbers/stamps/notes) above the text",
+    "  --format, -F     Output format: txt (default) or md",
+    "  --help, -h       Show help",
     "",
-    "Outputs only recognized text on stdout.",
+    "Outputs recognized text to stdout. Diagnostics/errors go to stderr.",
   ].join("\n");
 }
 
@@ -62,7 +63,8 @@ function parseArgs(args) {
     help: false,
   };
   const positional = [];
-  for (let i = 0; i < args.length; i++) {
+
+  for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
     if (CLI_FLAGS.has(arg)) {
       options[CLI_FLAGS.get(arg)] = true;
@@ -71,32 +73,40 @@ function parseArgs(args) {
     if (CLI_VALUES.has(arg)) {
       const key = CLI_VALUES.get(arg);
       const value = args[i + 1];
-      if (!value || value.startsWith("--"))
+      if (value === undefined || value.startsWith("-")) {
         throw new Error(`Missing value for ${arg}`);
+      }
+      if (value === "" && key !== "language") {
+        throw new Error(`Missing value for ${arg}`);
+      }
       options[key] = value;
-      i++;
+      i += 1;
       continue;
     }
-    if (arg.startsWith("--")) throw new Error(`Unknown option: ${arg}`);
+    if (arg.startsWith("-")) throw new Error(`Unknown option: ${arg}`);
     positional.push(arg);
   }
-  options.file ||= positional[0] ?? "";
-  options.language ||= positional[1] ?? "";
-  options.model = positional[2] ?? options.model;
 
-  if (options.format !== "txt" && options.format !== "md")
+  options.file ||= positional[0] ?? "";
+  if (!options.language) options.language = positional[1] ?? "";
+  options.model =
+    options.model === DEFAULTS.model ? (positional[2] ?? options.model) : options.model;
+
+  if (options.format !== "txt" && options.format !== "md") {
     throw new Error(`Invalid format: ${options.format}. Use 'txt' or 'md'.`);
+  }
 
   return options;
 }
 
 async function assertReadableFile(file) {
+  let info;
   try {
-    const info = await stat(file);
-    if (!info.isFile()) throw new Error("not a file");
+    info = await stat(file);
   } catch {
     throw new Error(`Image file not found: ${file}`);
   }
+  if (!info.isFile()) throw new Error(`Image path is not a file: ${file}`);
 }
 
 function guessMimeType(file) {
@@ -105,6 +115,8 @@ function guessMimeType(file) {
   if (ext === ".webp") return "image/webp";
   if (ext === ".gif") return "image/gif";
   if (ext === ".bmp") return "image/bmp";
+  if (ext === ".tif" || ext === ".tiff") return "image/tiff";
+  if (ext === ".jpg" || ext === ".jpeg") return "image/jpeg";
   return "image/jpeg";
 }
 
@@ -178,9 +190,9 @@ No commentary, no explanations.`
 
 async function recognize({ file, language, model, meta, format }) {
   await assertReadableFile(file);
-  if (!env.MISTRAL_API_KEY) throw new Error("MISTRAL_API_KEY is required");
+  if (!API_KEY) throw new Error("MISTRAL_API_KEY is required");
 
-  const buffer = readFileSync(file);
+  const buffer = await readFile(file);
   const base64 = buffer.toString("base64");
   const mime = guessMimeType(file);
   const dataUrl = `data:${mime};base64,${base64}`;
@@ -204,7 +216,7 @@ async function recognize({ file, language, model, meta, format }) {
   const res = await fetch(DEFAULTS.endpoint, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.MISTRAL_API_KEY}`,
+      Authorization: `Bearer ${API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
@@ -247,4 +259,8 @@ async function main() {
   }
 }
 
-if (isDirectCliEntrypoint(import.meta.url, argv[1])) main();
+if (isDirectCliEntrypoint(import.meta.url, argv[1])) {
+  await main();
+}
+
+export { buildOcrPrompt, guessMimeType, parseArgs };
