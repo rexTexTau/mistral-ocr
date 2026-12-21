@@ -30,6 +30,10 @@ If your agent supports direct GitHub repository installation, use its native com
 - **Claude Code**: `/plugin add rexTexTau/mistral-ocr`
 - **Cursor / Cline**: copy or symlink this repo into `.cursor/skills/mistral-ocr` or `.cline/skills/mistral-ocr`
 
+### Option 3: Use via [agensi](https://www.agensi.io/r/REXTEXTAU) platform
+
+<a href="https://www.agensi.io/skills/mistral-ocr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9999px;background:#1f6feb;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;text-decoration:none;line-height:1;border:1px solid #1a5fcc"><span style="font-weight:600">Mistral OCR</span><span style="opacity:.85">on Agensi</span></a>
+
 ## Usage
 
 The script outputs recognized text to stdout. Diagnostics/errors go to stderr.
